@@ -9,7 +9,7 @@ claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
 ```
 
-Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Then `/mcp` should show `plugin:free-search:free-search` connected.
+Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Then `/mcp` should show `plugin:free-search:web` connected.
 
 ## What you get
 
