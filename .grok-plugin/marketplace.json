@@ -1,0 +1,18 @@
+{
+  "name": "free-search",
+  "description": "Zero-config keyless web search, fetch and engine health probes for Claude Code — consensus verification across 25 engines, no API key, works with any model.",
+  "owner": {
+    "name": "terry2010"
+  },
+  "plugins": [
+    {
+      "name": "free-search",
+      "source": {
+        "type": "local",
+        "path": "./plugins/free-search"
+      },
+      "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
+      "version": "0.2.9"
+    }
+  ]
+}
