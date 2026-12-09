@@ -9,7 +9,7 @@
       "env": {
         "FS_TOOL_SEARCH": "search",
         "FS_TOOL_FETCH": "fetch",
-        "FS_TOOL_PROBE": "probe"
+        "FS_TOOL_PROBE": "ping"
       }
     }
   }
