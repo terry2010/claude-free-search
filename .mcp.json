@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "s": {
+    "web": {
       "command": "npx",
       "args": [
         "-y",
