@@ -1,0 +1,30 @@
+# claude-free-search
+
+> Claude Code plugin for keyless multi-engine web search — free search/fetch/probe tools for Claude Code, no API keys, no accounts. Part of the free-search family.
+
+In plain words: this plugin gives Claude Code the ability to search the web for free using 25 keyless engines, with automatic failover when engines rate-limit, plus page fetching and a live engine health probe.
+
+## Install
+
+- `claude plugin install terry2010/claude-free-search` (or add the marketplace and install `free-search`)
+- No npm install, no keys — the plugin ships everything needed
+
+## Use
+
+- Tools land in Claude Code as MCP tools (`search`, `fetch`, `probe` via the free-search server)
+- Ask things like: "what is the latest stable python version" or "which search engines are alive in my network"
+- Upgrade path: `claude plugin update free-search` — plugins are version-snapshotted, version bumps matter
+
+## Key facts
+
+- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
+- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Live per-engine health probe built in — ask the agent which search engines are alive in your network
+- Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+
+## Family links
+
+- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-core — shared engine-chain library
+- https://github.com/terry2010/free-search-cli — terminal CLI shell
