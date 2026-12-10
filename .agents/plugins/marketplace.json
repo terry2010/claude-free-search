@@ -1,0 +1,16 @@
+{
+  "name": "free-search",
+  "interface": {
+    "displayName": "free-search marketplace"
+  },
+  "plugins": [
+    {
+      "name": "free-search",
+      "source": {
+        "source": "local",
+        "path": "./plugins/free-search"
+      },
+      "category": "Research"
+    }
+  ]
+}
