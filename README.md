@@ -1,5 +1,10 @@
 # free-search for Claude Code
 
+[![npm](https://img.shields.io/npm/v/free-mcp-search?label=mcp%20server)](https://www.npmjs.com/package/free-mcp-search)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
+[![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
+
 **Zero-config web search for Claude Code.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with Anthropic.)*
 
 ## Install
@@ -24,7 +29,7 @@ Plus a bundled **consensus-search skill** teaching the agent when multi-engine v
 ## Why use this when Claude Code has WebSearch?
 
 - **Consensus** — WebSearch is one backend. It can't answer "how many independent engines agree on this?"
-- **Failure transparency** — `free_search_test` shows the live battlefield: which engines are rate-limited, bot-walled or healthy right now.
+- **Failure transparency** — `probe` shows the live battlefield: which engines are rate-limited, bot-walled or healthy right now.
 - **Zero keys forever** — no account, no quota anxiety, no vendor relationship.
 
 ## Honest limitations

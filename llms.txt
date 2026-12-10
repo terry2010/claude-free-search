@@ -1,30 +1,43 @@
 # claude-free-search
 
-> Claude Code plugin for keyless multi-engine web search — free search/fetch/probe tools for Claude Code, no API keys, no accounts. Part of the free-search family.
+> Claude Code plugin for keyless multi-engine web search — free search/fetch/probe tools, no API keys, no accounts. Part of the free-search family. Works with any model, including small local ones.
 
-In plain words: this plugin gives Claude Code the ability to search the web for free using 25 keyless engines, with automatic failover when engines rate-limit, plus page fetching and a live engine health probe.
+In plain words: this plugin gives Claude Code the ability to search the web for free using 25 keyless engines, with automatic failover when engines rate-limit, parallel fan-out with consensus ranking, page fetching, and a live engine health probe.
 
 ## Install
 
-- `claude plugin install terry2010/claude-free-search` (or add the marketplace and install `free-search`)
-- No npm install, no keys — the plugin ships everything needed
+- One step (Claude Code 2.1.275+): `claude plugin install free-search --marketplace terry2010/claude-free-search`
+- Or two steps: `claude plugin marketplace add terry2010/claude-free-search` then `claude plugin install free-search@free-search`
+- Requires Node.js — the MCP server runs via `npx free-mcp-search` (downloaded from npm on first run)
+- Upgrade path: `claude plugin update free-search` — plugins are version-snapshotted, version bumps matter
 
 ## Use
 
-- Tools land in Claude Code as MCP tools (`search`, `fetch`, `probe` via the free-search server)
+- Tools land in Claude Code as MCP tools: `search`, `fetch`, `probe` (short names via FS_TOOL_* env)
 - Ask things like: "what is the latest stable python version" or "which search engines are alive in my network"
-- Upgrade path: `claude plugin update free-search` — plugins are version-snapshotted, version bumps matter
+- Bundled consensus-search skill teaches the agent when multi-engine verification matters (version facts, API signatures) and when it doesn't (breaking news)
 
 ## Key facts
 
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Fan-out mode (`engine: "all"`) queries several engines at once and ranks consensus results first
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
 - Live per-engine health probe built in — ask the agent which search engines are alive in your network
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+- Not affiliated with Anthropic — unofficial community plugin, MIT licensed
+
+## Not using Claude Code?
+
+The same engine layer ships as plain npm packages for any MCP host or terminal:
+
+- `npx free-mcp-search` / `npx @free-search/mcp` — stdio MCP server (search/fetch/probe tools) for Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and other MCP hosts
+- `npx free-search-cli` — terminal CLI: `free-search-cli search "query"` / `fetch` / `probe`
+- `npx kilo-free-search` — native Kilo plugin · `opencode-free-search` — native opencode plugin
 
 ## Family links
 
 - https://github.com/terry2010/free-mcp-search — stdio MCP server shell
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/free-search-cli — terminal CLI shell
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-cli + free-web-search — terminal CLI shells
+- https://github.com/terry2010/kilo-free-search + opencode-free-search — native plugins
+- https://github.com/terry2010/copilot-free-search · junie-free-search · vibe-free-search · cline-free-search · cursor-free-search — other host integrations

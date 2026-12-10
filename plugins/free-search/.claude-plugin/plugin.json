@@ -11,11 +11,21 @@
   "license": "MIT",
   "keywords": [
     "web-search",
+    "search",
     "mcp",
     "free",
     "keyless",
+    "no-api-key",
     "consensus",
-    "fetch"
+    "fetch",
+    "webfetch",
+    "multi-engine",
+    "research",
+    "news",
+    "tavily-alternative",
+    "serpapi-alternative",
+    "llm-tools",
+    "agent-tools"
   ],
   "icon": "./.claude-plugin/icon.png",
   "network": {
