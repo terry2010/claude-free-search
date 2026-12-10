@@ -1,0 +1,39 @@
+# Free Search — keyless multi-engine web search
+
+Zero-config web search for Claude Code. No API key, no account, no quota — works with any model, including small local ones. *(Unofficial community plugin, not affiliated with Anthropic.)*
+
+## Install
+
+```bash
+claude plugin marketplace add terry2010/claude-free-search
+claude plugin install free-search@free-search
+```
+
+Requires Node.js — the MCP server runs via npx. After a restart, `/mcp` should show the server connected.
+
+## Why this exists
+
+Claude Code's built-in WebSearch is a single backend. When it rate-limits, region-blocks, or simply misses, the model has nowhere else to go. Free Search gives your agent a live multi-engine toolkit: 25 keyless engines with failure-aware fallback, parallel fan-out with consensus ranking, page fetching, and a health probe that shows which engines are alive right now.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `search` | Web search across keyless engines. Default: failure-aware fallback chain. Pin one with `engine`, or `engine: "all"` for parallel fan-out — URLs confirmed by multiple independent engines rank higher. |
+| `fetch` | Fetch any URL as clean markdown of the main content. |
+| `probe` | Live engine health report: per-engine latency, result counts, failure classes (quota exhausted, bot-walled, region-blocked). |
+
+A bundled **consensus-search skill** teaches the agent when cross-engine verification matters — API signatures, version facts, anything where one wrong answer costs you an hour — and when it's the wrong tool, like breaking news where consensus structurally favors established pages.
+
+## What it's good at
+
+- **Consensus verification** — answers "how many independent engines agree on this?", which no single-backend search can.
+- **Failure transparency** — the probe shows the live battlefield instead of silent degradation.
+- **Zero keys forever** — no signup, no credit card, no vendor relationship, nothing to rotate.
+- **Small-model friendly** — short tool names, engine errors spelled out in plain language.
+
+## Honest limitations
+
+Keyless engines rate-limit aggressively. The fallback chain absorbs this, but under heavy load results can be sparse or slow. This plugin is a resilience layer, not a replacement for a paid search API if you need guaranteed volume. Consensus fan-out costs latency — use it for facts worth verifying, not for every lookup.
+
+Source and issue tracker: https://github.com/terry2010/claude-free-search — MIT licensed.
