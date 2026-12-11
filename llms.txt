@@ -28,16 +28,27 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 
 ## Not using Claude Code?
 
-The same engine layer ships as plain npm packages for any MCP host or terminal:
+The same engine layer ships as plain npm packages for any MCP host or terminal — all keyless, all free:
 
-- `npx free-mcp-search` / `npx @free-search/mcp` — stdio MCP server (search/fetch/probe tools) for Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and other MCP hosts
-- `npx free-search-cli` — terminal CLI: `free-search-cli "query"` / `--fetch <url>` / `--test` / `--engines`
-- `npx kilo-free-search` — native Kilo plugin · `opencode-free-search` — native opencode plugin
+**MCP servers (stdio, `search`/`fetch`/`probe` tools):**
+- `npx free-mcp-search` — main shell · `npx @free-search/mcp` — scoped alias · `npx @websearch/mcp` — websearch-branded shell
+- Works with Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and any MCP-compatible host — add the server entry to the host's MCP config
+
+**Terminal CLIs:**
+- `npx free-search` — flagship CLI + `--mcp` stdio mode (`free-search "query"` / `--fetch <url>` / `--test` / `--engines`)
+- `npx free-search-cli` / `npx free-web-search` — pure CLI shells · `npx @websearch/cli` (bin `websearch`) — websearch-branded CLI
+
+**Native plugins (no MCP, in-process tools):**
+- `npx kilo-free-search` — Kilo plugin · `opencode-free-search` — opencode plugin · `pi-free-search` — pi extension (`pi install npm:pi-free-search -l`)
+
+**Library:** `free-search-core` on npm — the shared engine-chain library all of the above are built on.
 
 ## Family links
 
-- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search — family hub + flagship CLI repo
 - https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-mcp-search — main stdio MCP server shell
+- https://github.com/terry2010/websearch-mcp + websearch-cli — @websearch/mcp and @websearch/cli shells
 - https://github.com/terry2010/free-search-cli + free-web-search — terminal CLI shells
-- https://github.com/terry2010/kilo-free-search + opencode-free-search — native plugins
+- https://github.com/terry2010/kilo-free-search + opencode-free-search + pi-free-search — native plugins
 - https://github.com/terry2010/copilot-free-search · junie-free-search · vibe-free-search · cline-free-search · cursor-free-search — other host integrations

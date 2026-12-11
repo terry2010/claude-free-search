@@ -1,6 +1,6 @@
 {
   "name": "free-search",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
   "license": "MIT",
   "author": {
@@ -13,13 +13,19 @@
     "web-search",
     "search",
     "mcp",
+    "free",
     "keyless",
     "no-api-key",
     "consensus",
     "fetch",
+    "webfetch",
     "multi-engine",
+    "research",
+    "news",
     "tavily-alternative",
-    "research"
+    "serpapi-alternative",
+    "llm-tools",
+    "agent-tools"
   ],
   "mcpServers": "./mcp.json",
   "interface": {

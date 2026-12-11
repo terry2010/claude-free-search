@@ -9,6 +9,14 @@
 
 ## Install
 
+Claude Code 2.1.275+ (one step):
+
+```bash
+claude plugin install free-search --marketplace terry2010/claude-free-search
+```
+
+Or two steps on any version:
+
 ```bash
 claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
@@ -26,6 +34,8 @@ Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Then `/mc
 
 Plus a bundled **consensus-search skill** teaching the agent when multi-engine verification matters (API signatures, version facts) — and when it's the wrong tool (breaking news: consensus structurally favors established pages).
 
+Engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (including lowercase variants) — works in proxied and CN-style networks with zero extra configuration.
+
 
 *Tool names above are the wire names; Claude Code renders them as `mcp__plugin_free-search_web__<tool>`.*
 
@@ -38,6 +48,23 @@ Plus a bundled **consensus-search skill** teaching the agent when multi-engine v
 ## Honest limitations
 
 Consensus favors established pages (new pages can't be multi-indexed yet); index freshness is inherited from public indexes like all search; keyless engines get soft-banned routinely — the fallback chain routes around it, but paid dedicated indexes win on hard queries.
+
+## FAQ
+
+**Does it need an API key or account?**
+No. All 25 engines are keyless — no signup, no credit card, nothing to rotate. Optional engine keys only widen coverage.
+
+**How is this different from Claude Code's built-in WebSearch?**
+WebSearch is a single backend. This plugin adds cross-engine consensus (`engine: "all"` fan-out), a live `probe` showing which engines are rate-limited or bot-walled right now, and page `fetch` — plus it works with any model and any MCP-compatible host, not just Claude.
+
+**Does it work behind a corporate proxy or in restricted networks?**
+Yes — engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` including lowercase variants. No extra configuration needed.
+
+**Which hosts can use it?**
+Claude Code via this plugin; Codex and Grok via their own marketplaces on the same repo; any other MCP host (Cursor, Junie, Vibe, Cline, Claude Desktop…) via a one-entry `mcp.json` snippet — see `llms-install.md`. Terminal users get `npx free-search`; Kilo/opencode/pi have native plugins.
+
+**What is it bad at?**
+Breaking news (consensus structurally favors established pages — use plain `search` or built-in search there) and guaranteed-volume workloads (keyless engines rate-limit; paid APIs win on hard queries). Fan-out costs latency — reserve it for facts worth verifying.
 
 Part of the [free-search family](https://github.com/terry2010/free-search): CLI, MCP servers, opencode/pi plugins. MIT licensed.
 
