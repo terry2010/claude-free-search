@@ -7,9 +7,9 @@
         "free-mcp-search@0.4.13"
       ],
       "env": {
-        "FS_TOOL_SEARCH": "search",
-        "FS_TOOL_FETCH": "fetch",
-        "FS_TOOL_PROBE": "probe"
+        "FS_TOOL_SEARCH": "free_search",
+        "FS_TOOL_FETCH": "free_fetch",
+        "FS_TOOL_PROBE": "free_search_test"
       }
     }
   }
