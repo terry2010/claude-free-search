@@ -1,6 +1,6 @@
 # Free Search — keyless multi-engine web search
 
-Zero-config web search for Claude Code. No API key, no account, no quota — works with any model, including small local ones. *(Unofficial community plugin, not affiliated with Anthropic.)*
+Zero-config web search for Claude Code and other MCP-compatible agent hosts (Codex, Grok). No API key, no account, no quota — works with any model, including small local ones. *(Unofficial community plugin, not affiliated with Anthropic.)*
 
 ## Install
 
@@ -9,11 +9,13 @@ claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
 ```
 
-Requires Node.js — the MCP server runs via npx. After a restart, `/mcp` should show the server connected.
+Codex and Grok consume this same plugin payload via their own marketplaces (`claude-free-search` repo). Other MCP hosts: merge the repo's `plugins/free-search/mcp.json` server entry into your MCP config.
+
+Requires Node.js — the MCP server runs via npx. After a restart, the MCP server list should show it connected.
 
 ## Why this exists
 
-Claude Code's built-in WebSearch is a single backend. When it rate-limits, region-blocks, or simply misses, the model has nowhere else to go. Free Search gives your agent a live multi-engine toolkit: 25 keyless engines with failure-aware fallback, parallel fan-out with consensus ranking, page fetching, and a health probe that shows which engines are alive right now.
+Most agent hosts ship a single-backend built-in search (or none at all). When it rate-limits, region-blocks, or simply misses, the model has nowhere else to go. Free Search gives your agent a live multi-engine toolkit: 25 keyless engines with failure-aware fallback, parallel fan-out with consensus ranking, page fetching, and a health probe that shows which engines are alive right now.
 
 ## Tools
 
