@@ -1,6 +1,6 @@
 {
   "name": "free-search",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Zero-config web search, page fetch, and live engine health probes. 25 keyless engines with failure-aware fallback and consensus fan-out — no API key, no account, works with any model.",
   "license": "MIT",
   "author": {
@@ -9,7 +9,18 @@
   },
   "homepage": "https://github.com/terry2010/claude-free-search",
   "repository": "https://github.com/terry2010/claude-free-search",
-  "keywords": ["web-search", "search", "mcp", "keyless", "no-api-key", "consensus", "fetch", "multi-engine", "tavily-alternative", "research"],
+  "keywords": [
+    "web-search",
+    "search",
+    "mcp",
+    "keyless",
+    "no-api-key",
+    "consensus",
+    "fetch",
+    "multi-engine",
+    "tavily-alternative",
+    "research"
+  ],
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "free-search",
