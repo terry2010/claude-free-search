@@ -13,7 +13,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 
 ## Use
 
-- Tools land in Claude Code as MCP tools: `search`, `fetch`, `probe` (short names via FS_TOOL_* env)
+- Tools land in Claude Code as MCP tools: `free_search`, `free_fetch`, `free_search_test` (short names via FS_TOOL_* env)
 - Ask things like: "what is the latest stable python version" or "which search engines are alive in my network"
 - Bundled consensus-search skill teaches the agent when multi-engine verification matters (version facts, API signatures) and when it doesn't (breaking news)
 
@@ -31,7 +31,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 The same engine layer ships as plain npm packages for any MCP host or terminal:
 
 - `npx free-mcp-search` / `npx @free-search/mcp` — stdio MCP server (search/fetch/probe tools) for Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and other MCP hosts
-- `npx free-search-cli` — terminal CLI: `free-search-cli search "query"` / `fetch` / `probe`
+- `npx free-search-cli` — terminal CLI: `free-search-cli search "query"` / `free_fetch` / `free_search_test`
 - `npx kilo-free-search` — native Kilo plugin · `opencode-free-search` — native opencode plugin
 
 ## Family links

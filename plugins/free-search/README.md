@@ -19,9 +19,9 @@ Claude Code's built-in WebSearch is a single backend. When it rate-limits, regio
 
 | Tool | What it does |
 |---|---|
-| `search` | Web search across keyless engines. Default: failure-aware fallback chain. Pin one with `engine`, or `engine: "all"` for parallel fan-out — URLs confirmed by multiple independent engines rank higher. |
-| `fetch` | Fetch any URL as clean markdown of the main content. |
-| `probe` | Live engine health report: per-engine latency, result counts, failure classes (quota exhausted, bot-walled, region-blocked). |
+| `free_search` | Web search across keyless engines. Default: failure-aware fallback chain. Pin one with `engine`, or `engine: "all"` for parallel fan-out — URLs confirmed by multiple independent engines rank higher. |
+| `free_fetch` | Fetch any URL as clean markdown of the main content. |
+| `free_search_test` | Live engine health report: per-engine latency, result counts, failure classes (quota exhausted, bot-walled, region-blocked). |
 
 A bundled **consensus-search skill** teaches the agent when cross-engine verification matters — API signatures, version facts, anything where one wrong answer costs you an hour — and when it's the wrong tool, like breaking news where consensus structurally favors established pages.
 

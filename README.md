@@ -29,7 +29,7 @@ Plus a bundled **consensus-search skill** teaching the agent when multi-engine v
 ## Why use this when Claude Code has WebSearch?
 
 - **Consensus** — WebSearch is one backend. It can't answer "how many independent engines agree on this?"
-- **Failure transparency** — `probe` shows the live battlefield: which engines are rate-limited, bot-walled or healthy right now.
+- **Failure transparency** — `free_search_test` shows the live battlefield: which engines are rate-limited, bot-walled or healthy right now.
 - **Zero keys forever** — no account, no quota anxiety, no vendor relationship.
 
 ## Honest limitations
