@@ -30,12 +30,12 @@ claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
 ```
 
-**Any other MCP host** — add this server entry to the host's MCP configuration:
+**Any other MCP host** — add this server entry to the host's MCP configuration (key `free-search` carries the brand namespace for hosts that render `<key>__<tool>`; env yields the bare wire names `search`/`fetch`/`probe`):
 
 ```json
 {
   "mcpServers": {
-    "web": {
+    "free-search": {
       "command": "npx",
       "args": ["-y", "free-mcp-search"],
       "env": {
