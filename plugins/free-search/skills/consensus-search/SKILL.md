@@ -5,7 +5,7 @@ description: When and how to use the free-search tools (search, fetch, probe) â€
 
 # Consensus Search with free-search
 
-You have three MCP tools (`search`, `fetch`, `probe`) from this plugin's MCP server (Claude Code shows them as `mcp__plugin_free-search_web__<tool>`). They are zero-config: no API key, no account, works with any model.
+You have three MCP tools (`search`, `fetch`, `probe`) served by this plugin's MCP server â€” your host prefixes them with its own namespace. They are zero-config: no API key, no account, works with any model.
 
 ## Tools
 
