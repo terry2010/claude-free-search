@@ -8,7 +8,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 
 - One step (Claude Code 2.1.275+): `claude plugin install free-search --marketplace terry2010/claude-free-search`
 - Or two steps: `claude plugin marketplace add terry2010/claude-free-search` then `claude plugin install free-search@free-search`
-- Requires Node.js — the MCP server runs via `npx free-mcp-search` (downloaded from npm on first run)
+- Requires Node.js — the MCP server runs via `npx @free-search/mcp` (canonical shell, downloaded from npm on first run)
 - Upgrade path: `claude plugin update free-search` — plugins are version-snapshotted, version bumps matter
 
 ## Use
@@ -31,7 +31,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 The same engine layer ships as plain npm packages for any MCP host or terminal — all keyless, all free:
 
 **MCP servers (stdio, `search`/`fetch`/`probe` tools):**
-- `npx free-mcp-search` — main shell · `npx @free-search/mcp` — scoped alias · `npx @websearch/mcp` — websearch-branded shell
+- `npx @free-search/mcp` — canonical shell (all family plugins reference it) · `npx free-mcp-search` — unscoped alias · `npx @websearch/mcp` — web_* sibling
 - Works with Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and any MCP-compatible host — add the server entry to the host's MCP config
 
 **Terminal CLIs:**
@@ -47,7 +47,8 @@ The same engine layer ships as plain npm packages for any MCP host or terminal �
 
 - https://github.com/terry2010/free-search — family hub + flagship CLI repo
 - https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
-- https://github.com/terry2010/free-mcp-search — main stdio MCP server shell
+- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
+- https://github.com/terry2010/free-mcp-search — unscoped alias shell (same tools)
 - https://github.com/terry2010/websearch-mcp + websearch-cli — @websearch/mcp and @websearch/cli shells
 - https://github.com/terry2010/free-search-cli + free-web-search — terminal CLI shells
 - https://github.com/terry2010/kilo-free-search + opencode-free-search + pi-free-search — native plugins

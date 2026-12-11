@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "free-mcp-search@0.4.15"
+        "@free-search/mcp@0.5.0"
       ],
       "env": {
         "FS_TOOL_SEARCH": "search",

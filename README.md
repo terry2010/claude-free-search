@@ -1,6 +1,6 @@
 # free-search for Claude Code
 
-[![npm](https://img.shields.io/npm/v/free-mcp-search?label=mcp%20server)](https://www.npmjs.com/package/free-mcp-search)
+[![npm](https://img.shields.io/npm/v/@free-search/mcp?label=mcp%20server)](https://www.npmjs.com/package/@free-search/mcp)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
@@ -22,7 +22,7 @@ claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
 ```
 
-Requires Node.js — the MCP server runs via `npx -y free-mcp-search`. Then `/mcp` should show `plugin:free-search:web` connected.
+Requires Node.js — the MCP server runs via `npx -y @free-search/mcp` (canonical shell). Then `/mcp` should show `plugin:free-search:web` connected.
 
 ## What you get
 
@@ -87,9 +87,9 @@ The server can write a local JSONL evidence log (server starts, every search/fet
 
 ```bash
 # easiest — no install needed, npx just flips a shared config file:
-npx free-mcp-search log on       # prints the log folder (~/.free-search/logs/)
-npx free-mcp-search log status
-npx free-mcp-search log off      # default
+npx @free-search/mcp log on       # prints the log folder (~/.free-search/logs/)
+npx @free-search/mcp log status
+npx @free-search/mcp log off      # default
 
 # or write the config directly (same mechanism, zero dependencies):
 mkdir -p ~/.free-search && echo '{"debugLog": true}' > ~/.free-search/config.json
