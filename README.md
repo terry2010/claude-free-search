@@ -36,6 +36,19 @@ Plus a bundled **consensus-search skill** teaching the agent when multi-engine v
 
 Engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (including lowercase variants) — works in proxied and CN-style networks with zero extra configuration.
 
+## What fan-out looks like
+
+`search` with `engine: "all"` fires every healthy engine at once and returns consensus-ranked results — URLs corroborated by multiple independent engines float to the top, with a per-engine breakdown of what each backend contributed:
+
+```
+1. awesome-opencode/awesome-opencode [exa,keenable,tavily] https://github.com/awesome-opencode/awesome-opencode
+2. opencode.ai/docs [bing,parallel,you] https://opencode.ai/docs
+...
+exa: 8 ok
+parallel: 7 ok
+ddg: failed
+```
+
 
 *Tool names above are the wire names; Claude Code renders them as `mcp__plugin_free-search_web__<tool>`.*
 

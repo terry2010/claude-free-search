@@ -27,6 +27,19 @@ Most agent hosts ship a single-backend built-in search (or none at all). When it
 
 A bundled **consensus-search skill** teaches the agent when cross-engine verification matters — API signatures, version facts, anything where one wrong answer costs you an hour — and when it's the wrong tool, like breaking news where consensus structurally favors established pages.
 
+## What fan-out looks like
+
+`search` with `engine: "all"` fires every healthy engine at once and returns consensus-ranked results — URLs corroborated by multiple independent engines float to the top, with a per-engine breakdown of what each backend contributed:
+
+```
+1. awesome-opencode/awesome-opencode [exa,keenable,tavily] https://github.com/awesome-opencode/awesome-opencode
+2. opencode.ai/docs [bing,parallel,you] https://opencode.ai/docs
+...
+exa: 8 ok
+parallel: 7 ok
+ddg: failed
+```
+
 ## What it's good at
 
 - **Consensus verification** — answers "how many independent engines agree on this?", which no single-backend search can.
