@@ -41,6 +41,9 @@
     ],
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",
+    "screenshots": [
+      "./assets/screenshot-1.png"
+    ],
     "websiteURL": "https://github.com/terry2010/claude-free-search",
     "supportURL": "https://github.com/terry2010/claude-free-search/issues",
     "privacyPolicyURL": "https://github.com/terry2010/claude-free-search/blob/master/PRIVACY.md",
