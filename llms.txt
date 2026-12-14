@@ -8,7 +8,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 
 - One step (Claude Code 2.1.275+): `claude plugin install free-search --marketplace terry2010/claude-free-search`
 - Or two steps: `claude plugin marketplace add terry2010/claude-free-search` then `claude plugin install free-search@free-search`
-- Requires Node.js — the MCP server runs via `npx @free-search/mcp` (canonical shell, downloaded from npm on first run)
+- Requires Node.js — the MCP server runs via `npx @free-search/mcp@0.5.2` (canonical shell, downloaded from npm on first run)
 - Upgrade path: `claude plugin update free-search` — plugins are version-snapshotted, version bumps matter
 
 ## Use
@@ -31,7 +31,7 @@ In plain words: this plugin gives Claude Code the ability to search the web for 
 The same engine layer ships as plain npm packages for any MCP host or terminal — all keyless, all free:
 
 **MCP servers (stdio, `search`/`fetch`/`probe` tools):**
-- `npx @free-search/mcp` — canonical shell (all family plugins reference it) · `npx free-mcp-search` — unscoped alias · `npx @websearch/mcp` — web_* sibling
+- `npx @free-search/mcp@0.5.2` — canonical shell (all family plugins reference it) · `npx free-mcp-search` — unscoped alias · `npx @websearch/mcp` — web_* sibling
 - Works with Claude Desktop, Cursor, Grok Build, Junie, Vibe, Cline and any MCP-compatible host — add the server entry to the host's MCP config
 
 **Terminal CLIs:**
