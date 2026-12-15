@@ -5,7 +5,7 @@
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
 
-**Zero-config web search for Claude Code.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with Anthropic.)*
+**Zero-config web search for Claude Code.** 25 keyless engines with failure-aware fallback, cross-engine consensus ranking, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with Anthropic.)*
 
 ## Install
 
@@ -22,7 +22,7 @@ claude plugin marketplace add terry2010/claude-free-search
 claude plugin install free-search@free-search
 ```
 
-Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (canonical shell). Then `/mcp` should show `plugin:free-search:web` connected.
+Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.4` (canonical shell). Then `/mcp` should show `plugin:free-search:web` connected.
 
 ## What you get
 
@@ -32,7 +32,7 @@ Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (ca
 | `fetch` | Fetch any URL → clean markdown of the main content. |
 | `probe` | Live probe: per-engine latency, result counts, failure classes (quota/bot-wall/region). |
 
-Plus a bundled **consensus-search skill** teaching the agent when multi-engine verification matters (API signatures, version facts) — and when it's the wrong tool (breaking news: consensus structurally favors established pages).
+Plus a bundled **consensus-search skill** teaching the agent when cross-engine consensus matters — and that engine agreement alone never verifies a claim (API signatures, version facts) — and when it's the wrong tool (breaking news: consensus structurally favors established pages).
 
 Engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (including lowercase variants) — works in proxied and CN-style networks with zero extra configuration.
 
@@ -76,7 +76,7 @@ Only the **query text** you ask the agent to search (plus an optional language/m
 
 **Special cases**: SearXNG runs only against an instance you configure (`searxngUrl`) or the bundled public-instance list (opnxng.com, priv.au, searx.be, searx.tiekoetter.com, search.inetol.net, paulgo.io); TinyFish (`api.search.tinyfish.ai`) is available as an extra opt-in engine.
 
-**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json`, repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
+**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json` (loaded at server start — restart the host to apply), repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
 
 ## Why use this when Claude Code has WebSearch?
 
@@ -113,9 +113,9 @@ The server can write a local JSONL evidence log (server starts, every search/fet
 
 ```bash
 # easiest — no install needed, npx just flips a shared config file:
-npx @free-search/mcp@0.5.2 log on       # prints the log folder (~/.free-search/logs/)
-npx @free-search/mcp@0.5.2 log status
-npx @free-search/mcp@0.5.2 log off      # default
+npx @free-search/mcp@0.5.4 log on       # prints the log folder (~/.free-search/logs/)
+npx @free-search/mcp@0.5.4 log status
+npx @free-search/mcp@0.5.4 log off      # default
 
 # or write the config directly (same mechanism, zero dependencies):
 mkdir -p ~/.free-search && echo '{"debugLog": true}' > ~/.free-search/config.json

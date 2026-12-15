@@ -37,7 +37,7 @@ claude plugin install free-search@free-search
   "mcpServers": {
     "free-search": {
       "command": "npx",
-      "args": ["-y", "@free-search/mcp@0.5.2"],
+      "args": ["-y", "@free-search/mcp@0.5.4"],
       "env": {
         "FS_TOOL_SEARCH": "search",
         "FS_TOOL_FETCH": "fetch",
